@@ -719,7 +719,8 @@ PANEL_C = panel("c", raw("Rectangle_2") + raw("Vector"), c_still, c_motion,
 
 # ---------------------------------------------------------------- inject into the page
 html = HTML.read_text(encoding="utf-8")
-for row, svg in (("a", PANEL_A), ("b", PANEL_B), ("c", PANEL_C)):
+# panel (c) is a video of a real JARD scenario now (scripts/build_case_video.py), so only (a) and (b) are injected
+for row, svg in (("a", PANEL_A), ("b", PANEL_B)):
     pat = re.compile(rf"(<!-- concept-panel:{row} -->).*?(<!-- /concept-panel:{row} -->)", re.S)
     assert pat.search(html), f"marker for panel {row} missing in index.html"
     html = pat.sub(lambda m: m.group(1) + "\n          " + svg + "\n          " + m.group(2), html)

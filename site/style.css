@@ -295,7 +295,7 @@ img { max-width: 100%; }
   margin: 34px 0 0 calc((100% - var(--fig-w)) / 2);
   padding: 22px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   background: #fff;
   border-radius: 20px;
@@ -307,6 +307,7 @@ img { max-width: 100%; }
 .cpanel {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   padding: 14px 14px 16px;
 }
 
@@ -328,6 +329,17 @@ img { max-width: 100%; }
 .concept-svg .lbl.zone { font-weight: 700; }
 .concept-svg .chip { font-family: var(--body); font-size: 13px; font-weight: 700; fill: #fff; letter-spacing: 0.01em; }
 .concept-svg .still { display: none; }
+
+/* panel (c): video of a generated scenario, same aspect as the (a)/(b) drawings */
+.case-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 440 / 372;
+  object-fit: cover;
+  border-radius: 7px;
+  background: #E3E7EC;
+}
 
 .cpanel-cap {
   margin: 12px 2px 0;
