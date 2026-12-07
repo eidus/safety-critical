@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=20261207f">
+  <link rel="stylesheet" href="style.css?v=20261207g">
 </head>
 <body>
   <header class="stage" id="top">
@@ -227,7 +227,7 @@
 
         <div class="metric-wrap scroll-x">
           <table class="results wide">
-            <caption>Safety-critical evaluation on 384 held-out scenarios. Interaction metrics are % of scenarios; Collision and Off-road are % of vehicles. Parentheses after Conflict report Invalid. Bold marks the best generator in each column.<span class="sd-note"> Standard deviations are shown on wider screens.</span></caption>
+            <caption>Interaction metrics are % of scenarios; Collision and Off-road are % of vehicles. Parentheses after Conflict report Invalid. Bold marks the best generator in each column.<span class="sd-note"> Standard deviations are shown on wider screens.</span></caption>
             <thead>
               <tr>
                 <th scope="col" rowspan="2">Method</th>
@@ -277,11 +277,34 @@
           <figcaption>The same scenario across methods, from onset <i>t</i><sub>0</sub>. Red frame: <span class="react-t">R</span> collides. Green frame: <span class="react-t">R</span> evades without a collision.</figcaption>
         </figure>
 
-        <h3 class="sub">Effects of structured interaction control</h3>
-        <p>
-          The table examines how interaction placement, role-aware guidance, generation strategy and temporal chunk length affect threat formation, evasive responses to those threats, and scene quality.
-          The results show the importance of selecting appropriate agents and interaction timing and the distinct contributions of role-aware guidance, and support interaction-first joint generation with intermediate-length temporal chunks.
-        </p>
+        <h3 class="sub">Effects of JARD’s Generation Components</h3>
+        <p>Each generation component of JARD is changed in turn. The values below are the changed condition → JARD.</p>
+        <div class="stats two cmp">
+          <article>
+            <p class="stat-k">Agents and onset</p>
+            <p class="stat-m">Conflict</p>
+            <p class="stat-n">6.5% <span class="arr">→</span> 63.9%</p>
+            <p>Random <span class="adv-t">A</span>–<span class="react-t">R</span> pair and onset → JARD. With the same pair and a random onset, Conflict is 45.6%.</p>
+          </article>
+          <article>
+            <p class="stat-k">Role-aware guidance</p>
+            <p class="stat-m">Evaded</p>
+            <p class="stat-n">27.4% <span class="arr">→</span> 49.6%</p>
+            <p>Without <i>J</i><sub>react</sub> → JARD. Without <i>J</i><sub>adv</sub>, Conflict falls from 63.9% to 13.2%.</p>
+          </article>
+          <article>
+            <p class="stat-k">Generation strategy</p>
+            <p class="stat-m">Evaded</p>
+            <p class="stat-n">31.2% <span class="arr">→</span> 49.6%</p>
+            <p>Sequential (<span class="adv-t">A</span> → <span class="react-t">R</span>) → JARD's joint generation. One-shot generation reaches 39.8%.</p>
+          </article>
+          <article>
+            <p class="stat-k">Temporal chunk length</p>
+            <p class="stat-m">Evaded</p>
+            <p class="stat-n">3.2% <span class="arr">→</span> 49.6%</p>
+            <p><i>L</i> = 21 → JARD (<i>L</i> = 3). With <i>L</i> = 1, Collision rises from 3.43% to 8.47%.</p>
+          </article>
+        </div>
         <div class="metric-wrap scroll-x">
           <table class="results ablation">
             <thead>

@@ -629,6 +629,10 @@ img { max-width: 100%; }
 }
 
 .stats article:first-child .stat-n { color: var(--react) !important; }
+/* comparison tiles (changed condition → JARD): no highlighted first tile */
+.stats.cmp article:first-child .stat-n { color: var(--paper-ink) !important; }
+.stats.cmp .stat-m { margin: -2px 0 10px; font-size: 14px; }   /* the metric the two numbers are */
+.stats.cmp .stat-n .arr { color: var(--react); font-weight: 500; margin: 0 2px; }
 
 /* tables */
 .metric-wrap {
