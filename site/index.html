@@ -347,7 +347,9 @@
 
       <section id="planners" class="wrap">
         <p class="chapter">05</p>
-        <h2>Exposing and reducing planner failures</h2>
+        <h2>Practical utility of JARD-generated scenarios</h2>
+
+        <h3 class="sub">Closed-Loop Planner Evaluation</h3>
         <p>
           A rule-based planner (IDM) and Diffusion Planner (DP) replace <span class="react-t">R</span> in closed loop:
           each observes 2 s of history and drives the remaining 8 s while other agents replay their generated trajectories.
@@ -374,7 +376,7 @@
             physically infeasible <span class="adv-t">A</span> (light blue), and other agents (gray).</figcaption>
         </figure>
 
-        <h3 class="sub">Fine-tuning on JARD scenarios reduces real-world collisions</h3>
+        <h3 class="sub">Planner Fine-Tuning and Safety Improvement</h3>
         <p>
           DP is fine-tuned on 20,000 real-world scenarios plus 500, 1,000 or 1,500 extra real-world or JARD-generated scenarios,
           then evaluated on 512 held-out real-world safety-critical scenarios and 512 nominal scenarios. <i>Collision</i> here counts all collisions, regardless of fault.
