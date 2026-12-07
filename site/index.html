@@ -228,9 +228,9 @@
             <p>Wasserstein-1 distance to real-world longitudinal acceleration and jerk, the&nbsp;smallest among generators.</p>
           </article>
         </div>
-        <p>JARD forms a conflict in 63.9% of scenarios, and <span class="react-t">R</span> evades it in 49.6% (Evaded).
-          <span class="react-t">R</span> collides with <span class="adv-t">A</span> in few of them: 2.0% where a driver model would have avoided the collision (Preventable) and 7.3% where none does (Unpreventable).
-          Its scene quality is strongest in collisions and longitudinal motion; its off-road rate (5.56%) is not the lowest.</p>
+        <p>Most of JARD's threats are evaded (<i>Conflict</i> 63.9%, <i>Evaded</i> 49.6%).
+          Few end in a collision between <span class="adv-t">A</span> and <span class="react-t">R</span> (<i>Preventable</i> 2.0%, <i>Unpreventable</i> 7.3%).
+          The scene keeps few collisions (<i>Collision</i> 3.43%), though some vehicles leave the road (<i>Off-road</i> 5.56%).</p>
 
         <div class="metric-wrap scroll-x">
           <table class="results wide">
@@ -377,7 +377,7 @@
         <h3 class="sub">Fine-tuning on JARD scenarios reduces real-world collisions</h3>
         <p>
           DP is fine-tuned on 20,000 real-world scenarios plus 500, 1,000 or 1,500 extra real-world or JARD-generated scenarios,
-          then evaluated on 512 held-out real-world safety-critical scenarios and 512 nominal scenarios. Collision here counts all collisions, regardless of fault.
+          then evaluated on 512 held-out real-world safety-critical scenarios and 512 nominal scenarios. <i>Collision</i> here counts all collisions, regardless of fault.
         </p>
         <div class="speed">
           <p class="fast-n">23.2% <span>→</span> 21.0%</p>
