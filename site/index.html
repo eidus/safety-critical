@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="JARD jointly generates adversarial maneuvers and the evasive responses they require, producing safety-critical driving scenarios in which a collision is threatened but still avoidable.">
+  <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#0c0e13">
   <title>JARD: Joint Adversarial–Reactive Diffusion for Safety-Critical Scenario Generation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=20261207g">
+  <link rel="stylesheet" href="style.css?v=20261207i">
 </head>
 <body>
   <header class="stage" id="top">
@@ -183,20 +184,25 @@
           </article>
         </div>
         <p>
-          Each threat is judged against a <em>nominal continuation</em>, in which every agent keeps its lane and speed for 3 s.
-          Avoidability is checked by replacing <span class="react-t">R</span> with three careful and competent driver models
-          (FSM, the Japanese CC-JP model and RSS).
+          The evaluation asks whether the adversarial maneuver poses a threat to <span class="react-t">R</span>'s nominal driving, whether a corresponding evasive response is generated, and whether the threat remains avoidable.
+          A <em>nominal continuation</em>, in which every agent keeps its lane and speed for 3 s, identifies conflicts.
+          Three careful and competent driver models (FSM, CC-JP and RSS) driving in <span class="react-t">R</span>'s place distinguish a failure to generate a feasible evasive response from an excessively aggressive threat.
+          Scene quality is assessed through collision rates, off-road rates and motion realism.
         </p>
         <div class="metric-wrap">
           <table class="metrics">
             <thead>
-              <tr><th scope="col">Metric</th><th scope="col">What it records</th></tr>
+              <tr><th scope="col">Metric</th><th scope="col">What it records (interaction metrics: % of all scenarios)</th></tr>
             </thead>
             <tbody>
+              <tr class="group"><th colspan="2" scope="rowgroup"><b>Threat formation</b> Does the adversarial maneuver endanger <span class="react-t">R</span>'s nominal driving?</th></tr>
               <tr><th scope="row">Conflict ↑</th><td><span class="react-t">R</span>'s nominal continuation would collide with the generated <span class="adv-t">A</span> within 3 s, or the generated <span class="adv-t">A</span> and <span class="react-t">R</span> collide. Valid only if <span class="adv-t">A</span> stays on-road, avoids other agents and respects physical limits.</td></tr>
+              <tr class="group"><th colspan="2" scope="rowgroup"><b>Evasive response</b> Is an evasive response to the threat generated?</th></tr>
               <tr><th scope="row">Evaded ↑</th><td>A conflict in which the generated <span class="react-t">R</span> avoids every agent while staying on-road, in its lane direction and within physical limits.</td></tr>
-              <tr><th scope="row">Preventable ↓</th><td>The generated <span class="react-t">R</span> collides with <span class="adv-t">A</span>, but at least one driver model avoids the collision.</td></tr>
-              <tr><th scope="row">Unpreventable ↓</th><td>The generated <span class="react-t">R</span> collides with <span class="adv-t">A</span>, and none of the three driver models avoids it.</td></tr>
+              <tr class="group"><th colspan="2" scope="rowgroup"><b>Threat avoidability</b> When <span class="react-t">R</span> collides with <span class="adv-t">A</span>, did the generated response fail, or was the threat excessive?</th></tr>
+              <tr><th scope="row">Preventable ↓</th><td>The generated <span class="react-t">R</span> collides with <span class="adv-t">A</span>, but at least one driver model avoids the collision: the generated response missed a feasible evasion.</td></tr>
+              <tr><th scope="row">Unpreventable ↓</th><td>The generated <span class="react-t">R</span> collides with <span class="adv-t">A</span>, and none of the three driver models avoids it: the threat is too severe for these models, though other evasive maneuvers may exist.</td></tr>
+              <tr class="group"><th colspan="2" scope="rowgroup"><b>Scene quality</b> Does the scene remain realistic while the interaction is generated?</th></tr>
               <tr><th scope="row">Collision / Off-road ↓</th><td>Vehicles that collide or leave the drivable area, as a percentage of all vehicles.</td></tr>
               <tr><th scope="row"><i>W</i><sub>1</sub> |<i>a</i><sub>lon</sub>|, <i>W</i><sub>1</sub> Jerk ↓</th><td>Wasserstein-1 distance between generated and real longitudinal acceleration and jerk.</td></tr>
             </tbody>
@@ -371,9 +377,9 @@
         <p>JARD exposes planner failures in scenarios with a demonstrated evasive response, rather than relying primarily on physically infeasible threats.
           The figure below breaks the collisions down by counterpart for every generation method.</p>
 
-        <!-- the paper's figure (main text Fig. 4): the drawing code and numbers of Figures/fig_planner_split.pdf, saved as SVG -->
+        <!-- the paper's figure (main text Fig. 4): the drawing code and numbers of Figures/fig_planner_split.pdf, saved as a PNG on a white ground (a phone browser's forced dark mode greyed out the SVG; planner-collisions.svg is the vector copy) -->
         <figure class="fig fig-chart">
-          <img src="figures/planner-collisions.svg?v=20261207a" width="680" height="500" loading="lazy"
+          <img src="figures/planner-collisions.png?v=20261207c" width="680" height="500" loading="lazy"
                alt="Stacked bars of the collision rate (%) for IDM and DP under each generation method, split by the first collision counterpart. Nexus-CAT: IDM 15.8 in total (physically feasible A 3.6, physically infeasible A 1.8, other agents 10.4), DP 17.8 (3.8, 3.6, 10.3). CTG++: IDM 37.6 (11.6, 3.8, 22.1), DP 36.8 (9.8, 2.3, 24.7). CCFM: IDM 46.2 (6.2, 10.9, 29.1), DP 50.4 (8.4, 17.3, 24.7). JARD: IDM 26.9 (20.3, 1.8, 4.8), DP 27.7 (19.0, 1.2, 7.5).">
           <figcaption>Closed-loop at-fault collision rates (% of generated scenarios) for IDM and DP across generation methods.
             Collisions are categorized by the first collision counterpart: physically feasible <span class="adv-t">A</span> (dark blue),
