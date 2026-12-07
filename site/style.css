@@ -1109,6 +1109,8 @@ footer a { color: var(--ink); }
   .results th:first-child, .results td:first-child { padding-left: 8px; }
   .results th:last-child, .results td:last-child { padding-right: 8px; }
   .results thead th { white-space: normal; font-size: 9px; letter-spacing: 0; line-height: 1.25; }
+  .results.ablation thead th { white-space: nowrap; }   /* a column name and its arrow stay on one line */
+  .results thead th small { display: block; white-space: nowrap; }   /* the bracketed part of a column name goes on its own line */
   .results tbody th { white-space: normal; }
   .results caption { padding: 10px 10px 12px; font-size: 12.5px; }
   .results .sd { display: none; }
