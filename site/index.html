@@ -380,7 +380,7 @@
             physically infeasible <span class="adv-t">A</span> (light blue), and other agents (gray).</figcaption>
         </figure>
 
-        <h3 class="sub">Planner Fine-Tuning and Safety Improvement</h3>
+        <h3 class="sub">Improving Planner Safety through Scenario Augmentation</h3>
         <p>
           DP is fine-tuned on 20,000 real-world scenarios plus 500, 1,000 or 1,500 extra real-world or JARD-generated scenarios,
           then evaluated on 512 held-out real-world safety-critical scenarios and 512 nominal scenarios. <i>Collision</i> here counts all collisions, regardless of fault.
@@ -438,11 +438,7 @@
                    muted loop playsinline preload="metadata" hidden
                    aria-label="Real-world crossing scenarios, each driven by DP trained on real-world data only and by DP with JARD-generated scenarios added."></video>
           </div>
-          <figcaption><strong>Examples.</strong> Real-world scenarios of the table above, driven from 2 s by DP in
-            <span class="react-t">R</span>'s seat, trained on the 20,000 real-world scenarios (left of each pair) and with 1,500 JARD-generated
-            scenarios added (right). All are safety-critical scenarios except the cut-in on the left, a nominal scenario in which
-            <span class="adv-t">A</span> marks the vehicle that pulls out into the planner's lane. Red frame: the planner collides, and the
-            panel stops there. Green frame: the other planner's rollout is collision-free.</figcaption>
+          <figcaption><strong>Examples.</strong> Real-world scenarios driven by DP trained on the 20,000 real-world scenarios (left of each pair) and with 1,500 JARD-generated scenarios added (right). Red frame: the planner collides. Green frame: no collision.</figcaption>
         </figure>
       </section>
 
