@@ -474,9 +474,7 @@ img { max-width: 100%; }
 .vid-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .vid-fig video { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
 .vid-fig video[hidden] { display: none; }
-@media (max-width: 760px) {
-  .vid-fig video { width: 640px; max-width: none; }    /* the panels stay legible; the video scrolls sideways */
-}
+.sd-note { display: none; }
 .seg {
   display: inline-flex;
   gap: 2px;
@@ -1102,7 +1100,33 @@ footer a { color: var(--ink); }
   .scn-sub .scn-seg { flex: 0 0 auto; width: auto; }
   .scn-sub .scn-seg.is-on { flex: 1 1 0; min-width: 0; }
   .scn-sub .scn-seg:not(.is-on) .scn-t { display: none; }
-  .scn-stage { min-width: 660px; }
+  /* the animation fits the screen width (no sideways scroll); the swipe hint belongs to the full-architecture figure only */
+  #overview-still[hidden] + .scroll-hint { display: none; }
   .sheet .scn-cap { font-size: 16px; }
   .scn-foot { min-height: 6em; }
+}
+
+/* small screens: the videos and the result tables fit the width (no sideways scroll); the tables drop the standard deviations */
+@media (max-width: 760px) {
+  .results, .results.ablation { min-width: 0; font-size: 11px; }
+  .results th, .results td { padding: 7px 3px; }
+  .results th:first-child, .results td:first-child { padding-left: 8px; }
+  .results th:last-child, .results td:last-child { padding-right: 8px; }
+  .results thead th { white-space: normal; font-size: 9px; letter-spacing: 0; line-height: 1.25; }
+  .results tbody th { white-space: normal; }
+  .results caption { padding: 10px 10px 12px; font-size: 12.5px; }
+  .results .sd { display: none; }
+  .sd-note { display: inline; }
+  /* the nine-column table: its column names are written upwards, so that each column is only as wide as its numbers */
+  .results.wide thead tr:nth-child(2) th {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    text-align: left;
+    vertical-align: middle;
+    padding: 8px 2px;
+  }
+  .results.wide th, .results.wide td { padding-left: 2px; padding-right: 2px; }
+  .results.wide th:first-child { padding-left: 8px; }
+  .results.wide td:last-child { padding-right: 8px; }
 }

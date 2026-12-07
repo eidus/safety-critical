@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=20261207a">
+  <link rel="stylesheet" href="style.css?v=20261207c">
 </head>
 <body>
   <header class="stage" id="top">
@@ -226,8 +226,8 @@
         </div>
 
         <div class="metric-wrap scroll-x">
-          <table class="results">
-            <caption>Safety-critical evaluation on 384 held-out scenarios. Interaction metrics are % of scenarios; Collision and Off-road are % of vehicles. Parentheses after Conflict report Invalid. Bold marks the best generator in each column.</caption>
+          <table class="results wide">
+            <caption>Safety-critical evaluation on 384 held-out scenarios. Interaction metrics are % of scenarios; Collision and Off-road are % of vehicles. Parentheses after Conflict report Invalid. Bold marks the best generator in each column.<span class="sd-note"> Standard deviations are shown on wider screens.</span></caption>
             <thead>
               <tr>
                 <th scope="col" rowspan="2">Method</th>
@@ -247,10 +247,10 @@
             </thead>
             <tbody>
               <tr class="ref"><th scope="row">Real-world logs</th><td>6.8 <small>(0.8)</small></td><td>6.5</td><td>–</td><td>–</td><td>2.46</td><td>1.11</td><td>–</td><td>–</td></tr>
-              <tr><th scope="row">Nexus-CAT</th><td>16.4±1.5 <small>(8.1)</small></td><td>1.8±0.9</td><td>9.9±1.1</td><td><b>2.6±1.5</b></td><td>14.13±0.05</td><td>5.81±0.43</td><td>1.01±0.03</td><td>3.93±0.14</td></tr>
-              <tr><th scope="row">CTG++</th><td><b>98.4±0.4</b> <small>(1.3)</small></td><td>0.0±0.0</td><td>53.3±3.7</td><td>45.1±3.4</td><td>14.52±0.63</td><td><b>3.86±0.40</b></td><td>0.08±0.01</td><td>0.20±0.02</td></tr>
-              <tr><th scope="row">CCFM</th><td>28.0±0.7 <small>(40.2)</small></td><td>4.7±0.6</td><td>9.6±0.6</td><td>9.9±1.3</td><td>16.70±1.04</td><td>4.66±0.59</td><td>0.07±0.02</td><td>0.16±0.03</td></tr>
-              <tr class="ours"><th scope="row">JARD</th><td>63.9±2.8 <small>(3.3)</small></td><td><b>49.6±1.5</b></td><td><b>2.0±0.4</b></td><td>7.3±1.3</td><td><b>3.43±0.20</b></td><td>5.56±0.22</td><td><b>0.05±0.02</b></td><td><b>0.14±0.02</b></td></tr>
+              <tr><th scope="row">Nexus-CAT</th><td>16.4<span class="sd">±1.5</span> <small>(8.1)</small></td><td>1.8<span class="sd">±0.9</span></td><td>9.9<span class="sd">±1.1</span></td><td><b>2.6<span class="sd">±1.5</span></b></td><td>14.13<span class="sd">±0.05</span></td><td>5.81<span class="sd">±0.43</span></td><td>1.01<span class="sd">±0.03</span></td><td>3.93<span class="sd">±0.14</span></td></tr>
+              <tr><th scope="row">CTG++</th><td><b>98.4<span class="sd">±0.4</span></b> <small>(1.3)</small></td><td>0.0<span class="sd">±0.0</span></td><td>53.3<span class="sd">±3.7</span></td><td>45.1<span class="sd">±3.4</span></td><td>14.52<span class="sd">±0.63</span></td><td><b>3.86<span class="sd">±0.40</span></b></td><td>0.08<span class="sd">±0.01</span></td><td>0.20<span class="sd">±0.02</span></td></tr>
+              <tr><th scope="row">CCFM</th><td>28.0<span class="sd">±0.7</span> <small>(40.2)</small></td><td>4.7<span class="sd">±0.6</span></td><td>9.6<span class="sd">±0.6</span></td><td>9.9<span class="sd">±1.3</span></td><td>16.70<span class="sd">±1.04</span></td><td>4.66<span class="sd">±0.59</span></td><td>0.07<span class="sd">±0.02</span></td><td>0.16<span class="sd">±0.03</span></td></tr>
+              <tr class="ours"><th scope="row">JARD</th><td>63.9<span class="sd">±2.8</span> <small>(3.3)</small></td><td><b>49.6<span class="sd">±1.5</span></b></td><td><b>2.0<span class="sd">±0.4</span></b></td><td>7.3<span class="sd">±1.3</span></td><td><b>3.43<span class="sd">±0.20</span></b></td><td>5.56<span class="sd">±0.22</span></td><td><b>0.05<span class="sd">±0.02</span></b></td><td><b>0.14<span class="sd">±0.02</span></b></td></tr>
             </tbody>
           </table>
         </div>
@@ -304,19 +304,19 @@
             </thead>
             <tbody>
               <tr class="group"><th colspan="5" scope="rowgroup">Who and when: agents <span class="adv-t">A</span>, <span class="react-t">R</span> and onset <i>t</i><sub>0</sub></th></tr>
-              <tr><th scope="row">Random <span class="adv-t">A</span>–<span class="react-t">R</span>, random onset</th><td>6.5±0.9 <small>(2.9)</small></td><td>3.3±0.6</td><td>3.12±0.28</td><td>5.79±0.18</td></tr>
-              <tr><th scope="row">Random <span class="adv-t">A</span>–<span class="react-t">R</span>, nearby onset</th><td>7.6±0.8 <small>(2.7)</small></td><td>4.3±0.3</td><td>2.90±0.25</td><td>5.79±0.09</td></tr>
-              <tr><th scope="row">Same <span class="adv-t">A</span>–<span class="react-t">R</span>, random onset</th><td>45.6±3.3 <small>(10.6)</small></td><td>31.7±2.7</td><td>3.77±0.10</td><td>5.50±0.40</td></tr>
+              <tr><th scope="row">Random <span class="adv-t">A</span>–<span class="react-t">R</span>, random onset</th><td>6.5<span class="sd">±0.9</span> <small>(2.9)</small></td><td>3.3<span class="sd">±0.6</span></td><td>3.12<span class="sd">±0.28</span></td><td>5.79<span class="sd">±0.18</span></td></tr>
+              <tr><th scope="row">Random <span class="adv-t">A</span>–<span class="react-t">R</span>, nearby onset</th><td>7.6<span class="sd">±0.8</span> <small>(2.7)</small></td><td>4.3<span class="sd">±0.3</span></td><td>2.90<span class="sd">±0.25</span></td><td>5.79<span class="sd">±0.09</span></td></tr>
+              <tr><th scope="row">Same <span class="adv-t">A</span>–<span class="react-t">R</span>, random onset</th><td>45.6<span class="sd">±3.3</span> <small>(10.6)</small></td><td>31.7<span class="sd">±2.7</span></td><td>3.77<span class="sd">±0.10</span></td><td>5.50<span class="sd">±0.40</span></td></tr>
               <tr class="group"><th colspan="5" scope="rowgroup">What: role-aware guidance</th></tr>
-              <tr><th scope="row">w/o <i>J</i><sub>adv</sub></th><td>13.2±1.2 <small>(2.3)</small></td><td>10.0±1.3</td><td>3.02±0.22</td><td>5.64±0.25</td></tr>
-              <tr><th scope="row">w/o <i>J</i><sub>react</sub></th><td>60.9±0.9 <small>(29.9)</small></td><td>27.4±1.4</td><td>4.72±0.21</td><td>5.52±0.17</td></tr>
+              <tr><th scope="row">w/o <i>J</i><sub>adv</sub></th><td>13.2<span class="sd">±1.2</span> <small>(2.3)</small></td><td>10.0<span class="sd">±1.3</span></td><td>3.02<span class="sd">±0.22</span></td><td>5.64<span class="sd">±0.25</span></td></tr>
+              <tr><th scope="row">w/o <i>J</i><sub>react</sub></th><td>60.9<span class="sd">±0.9</span> <small>(29.9)</small></td><td>27.4<span class="sd">±1.4</span></td><td>4.72<span class="sd">±0.21</span></td><td>5.52<span class="sd">±0.17</span></td></tr>
               <tr class="group"><th colspan="5" scope="rowgroup">How: generation strategy</th></tr>
-              <tr><th scope="row">Sequential (<span class="adv-t">A</span> → <span class="react-t">R</span>)</th><td>60.2±0.3 <small>(22.8)</small></td><td>31.2±1.3</td><td>4.44±0.29</td><td>5.66±0.42</td></tr>
-              <tr><th scope="row">One-shot</th><td>59.9±1.3 <small>(15.4)</small></td><td>39.8±0.6</td><td>3.60±0.40</td><td>6.15±0.53</td></tr>
+              <tr><th scope="row">Sequential (<span class="adv-t">A</span> → <span class="react-t">R</span>)</th><td>60.2<span class="sd">±0.3</span> <small>(22.8)</small></td><td>31.2<span class="sd">±1.3</span></td><td>4.44<span class="sd">±0.29</span></td><td>5.66<span class="sd">±0.42</span></td></tr>
+              <tr><th scope="row">One-shot</th><td>59.9<span class="sd">±1.3</span> <small>(15.4)</small></td><td>39.8<span class="sd">±0.6</span></td><td>3.60<span class="sd">±0.40</span></td><td>6.15<span class="sd">±0.53</span></td></tr>
               <tr class="group"><th colspan="5" scope="rowgroup">How long: temporal chunk length <i>L</i></th></tr>
-              <tr><th scope="row"><i>L</i> = 1</th><td>60.6±2.3 <small>(16.0)</small></td><td>38.8±1.7</td><td>8.47±0.15</td><td>11.01±0.50</td></tr>
-              <tr><th scope="row"><i>L</i> = 21</th><td>32.9±1.4 <small>(29.3)</small></td><td>3.2±0.9</td><td>4.25±0.19</td><td>8.07±0.63</td></tr>
-              <tr class="ours"><th scope="row">JARD <small>(<i>t</i><sub>0</sub>, <i>L</i> = 3, joint)</small></th><td>63.9±2.8 <small>(9.3)</small></td><td>49.6±1.5</td><td>3.43±0.20</td><td>5.56±0.22</td></tr>
+              <tr><th scope="row"><i>L</i> = 1</th><td>60.6<span class="sd">±2.3</span> <small>(16.0)</small></td><td>38.8<span class="sd">±1.7</span></td><td>8.47<span class="sd">±0.15</span></td><td>11.01<span class="sd">±0.50</span></td></tr>
+              <tr><th scope="row"><i>L</i> = 21</th><td>32.9<span class="sd">±1.4</span> <small>(29.3)</small></td><td>3.2<span class="sd">±0.9</span></td><td>4.25<span class="sd">±0.19</span></td><td>8.07<span class="sd">±0.63</span></td></tr>
+              <tr class="ours"><th scope="row">JARD <small>(<i>t</i><sub>0</sub>, <i>L</i> = 3, joint)</small></th><td>63.9<span class="sd">±2.8</span> <small>(9.3)</small></td><td>49.6<span class="sd">±1.5</span></td><td>3.43<span class="sd">±0.20</span></td><td>5.56<span class="sd">±0.22</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -379,15 +379,15 @@
               </tr>
             </thead>
             <tbody>
-              <tr class="ref"><th scope="row">Real-world (20,000)</th><td>23.2±0.2</td><td>5.2±0.2</td><td>5.3±0.6</td><td>6.5±0.1</td></tr>
+              <tr class="ref"><th scope="row">Real-world (20,000)</th><td>23.2<span class="sd">±0.2</span></td><td>5.2<span class="sd">±0.2</span></td><td>5.3<span class="sd">±0.6</span></td><td>6.5<span class="sd">±0.1</span></td></tr>
               <tr class="group"><th colspan="5" scope="rowgroup">+ real-world</th></tr>
-              <tr><th scope="row">+500</th><td>23.8±0.4</td><td><b>4.9±0.2</b></td><td>5.1±0.3</td><td>6.6±0.5</td></tr>
-              <tr><th scope="row">+1,000</th><td>23.6±0.6</td><td>5.1±0.1</td><td>5.3±0.3</td><td>6.6±0.2</td></tr>
-              <tr><th scope="row">+1,500</th><td>23.6±0.2</td><td>5.1±0.3</td><td>5.9±0.6</td><td>6.5±0.2</td></tr>
+              <tr><th scope="row">+500</th><td>23.8<span class="sd">±0.4</span></td><td><b>4.9<span class="sd">±0.2</span></b></td><td>5.1<span class="sd">±0.3</span></td><td>6.6<span class="sd">±0.5</span></td></tr>
+              <tr><th scope="row">+1,000</th><td>23.6<span class="sd">±0.6</span></td><td>5.1<span class="sd">±0.1</span></td><td>5.3<span class="sd">±0.3</span></td><td>6.6<span class="sd">±0.2</span></td></tr>
+              <tr><th scope="row">+1,500</th><td>23.6<span class="sd">±0.2</span></td><td>5.1<span class="sd">±0.3</span></td><td>5.9<span class="sd">±0.6</span></td><td>6.5<span class="sd">±0.2</span></td></tr>
               <tr class="group"><th colspan="5" scope="rowgroup">+ JARD-generated</th></tr>
-              <tr><th scope="row">+500</th><td>23.0±1.1</td><td>5.1±0.3</td><td>5.3±0.3</td><td>7.1±0.1</td></tr>
-              <tr><th scope="row">+1,000</th><td>21.6±0.2</td><td>5.4±0.5</td><td><b>4.5±0.2</b></td><td><b>6.2±0.2</b></td></tr>
-              <tr class="ours"><th scope="row">+1,500</th><td><b>21.0±0.8</b></td><td>5.0±0.3</td><td>5.1±0.4</td><td>6.6±0.4</td></tr>
+              <tr><th scope="row">+500</th><td>23.0<span class="sd">±1.1</span></td><td>5.1<span class="sd">±0.3</span></td><td>5.3<span class="sd">±0.3</span></td><td>7.1<span class="sd">±0.1</span></td></tr>
+              <tr><th scope="row">+1,000</th><td>21.6<span class="sd">±0.2</span></td><td>5.4<span class="sd">±0.5</span></td><td><b>4.5<span class="sd">±0.2</span></b></td><td><b>6.2<span class="sd">±0.2</span></b></td></tr>
+              <tr class="ours"><th scope="row">+1,500</th><td><b>21.0<span class="sd">±0.8</span></b></td><td>5.0<span class="sd">±0.3</span></td><td>5.1<span class="sd">±0.4</span></td><td>6.6<span class="sd">±0.4</span></td></tr>
             </tbody>
           </table>
         </div>
