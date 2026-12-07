@@ -206,7 +206,7 @@
 
       <section id="results" class="wrap">
         <p class="chapter">04</p>
-        <h2>JARD produces threats that are answered, not just threats</h2>
+        <h2>JARD generates feasible evasive responses to adversarial maneuvers while maintaining scene quality</h2>
         <div class="stats">
           <article>
             <p class="stat-k">Successful evasion</p>
@@ -254,11 +254,6 @@
             </tbody>
           </table>
         </div>
-        <p>
-          Only 6.8% of real-world trajectories meet the conflict criterion, so the selected starting configurations rarely become safety-critical on their own.
-          CTG++ reaches the highest Conflict rate but no Evaded cases: it steers <span class="react-t">R</span> toward <span class="adv-t">A</span> instead of away.
-          CCFM produces many invalid threats, and Nexus-CAT rarely produces a threat at all.
-        </p>
 
         <h3 class="sub">Qualitative comparison</h3>
         <!-- videos: scripts/build_qual_videos.py (cut-in and crossing: the scenes of the paper's qualitative figure; sudden brake: another placement, the one in which JARD's scene is the most urgent -- a lead vehicle braking 10 m ahead in R's own lane, R stops 1.7 m behind it) -->
@@ -320,10 +315,6 @@
             </tbody>
           </table>
         </div>
-        <p>
-          Sequential generation reaches a similar Conflict rate (60.2% vs. 63.9%) but far fewer Evaded cases (31.2% vs. 49.6%) and more <span class="adv-t">A</span>–<span class="react-t">R</span> collisions (22.8% vs. 9.3%).
-          Scenario-level paired tests confirm JARD's higher Evaded rate against both sequential and one-shot generation (<i>p</i> &lt; 0.001).
-        </p>
       </section>
 
       <section id="planners" class="wrap">
