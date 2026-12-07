@@ -111,10 +111,10 @@
         <p class="chapter">02</p>
         <h2>How JARD generates a safety-critical interaction</h2>
         <p>
-          JARD combines three ideas:
-          <em>temporal chunks</em> decide when the interaction happens,
-          <em>role-aware sampling guidance</em> decides what each agent does, and
-          <em>interaction-centered generation</em> decides the order in which the scene is built.
+          JARD generates the adversarial maneuver and the evasive response jointly, within a designated interaction interval.
+          It splits trajectories into <em>temporal chunks</em> and denoises the chunks of <span class="adv-t">A</span> and <span class="react-t">R</span> around the onset together.
+          <em>Role-aware sampling guidance</em> induces a threat to <span class="react-t">R</span>'s nominal continuation and a corresponding collision-avoidance response, and joint denoising lets both trajectories evolve together.
+          The remaining scene is then generated and selectively refined to stay consistent with the surrounding traffic.
         </p>
         </div>
 
@@ -167,7 +167,6 @@
         <p>
           All models are trained on <b>nuPlan</b> and evaluated on held-out 21-step scenes sampled every 0.5 s:
           128 scenes for each interaction type, <b>384 in total</b>, with the same scenes, agent pairs and onsets for every method.
-          Results are the mean and standard deviation over three seeds.
         </p>
         <div class="modes">
           <article>
