@@ -207,6 +207,10 @@
       <section id="results" class="wrap">
         <p class="chapter">04</p>
         <h2>JARD generates feasible evasive responses to adversarial maneuvers while maintaining scene quality</h2>
+        <p>JARD generates threats that can be evaded, in scenes that stay realistic. Each of its generation components is needed for this.</p>
+
+        <h3 class="sub">Safety-Critical Interaction Generation</h3>
+        <p>Most of JARD's conflicts end with <span class="react-t">R</span> evading, and its scenes have few collisions and realistic longitudinal motion. The values below are JARD's.</p>
         <div class="stats">
           <article>
             <p class="stat-k">Successful evasion</p>
@@ -224,6 +228,9 @@
             <p>Wasserstein-1 distance to real-world longitudinal acceleration and jerk, the&nbsp;smallest among generators.</p>
           </article>
         </div>
+        <p>JARD forms a conflict in 63.9% of scenarios, and <span class="react-t">R</span> evades it in 49.6% (Evaded).
+          <span class="react-t">R</span> collides with <span class="adv-t">A</span> in few of them: 2.0% where a driver model would have avoided the collision (Preventable) and 7.3% where none does (Unpreventable).
+          Its scene quality is strongest in collisions and longitudinal motion; its off-road rate (5.56%) is not the lowest.</p>
 
         <div class="metric-wrap scroll-x">
           <table class="results wide">
