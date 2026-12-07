@@ -823,8 +823,6 @@ footer a { color: var(--ink); }
   .cpanel { padding: 10px 8px 12px; }
   .trio, .modes, .stats, .stats.two { grid-template-columns: 1fr; }
   .fig-wide { padding: 10px 10px 8px; border-radius: 14px; }   /* still as wide as the text column */
-  .fig-scroll img { width: 900px; max-width: none; }
-  .scroll-hint { display: block; }
   .steps li { grid-template-columns: 36px 1fr; padding: 14px; }
   .step-n { width: 36px; height: 36px; font-size: 17px; border-radius: 10px; }
   .definition { font-size: 18px; }
@@ -1100,8 +1098,6 @@ footer a { color: var(--ink); }
   .scn-sub .scn-seg { flex: 0 0 auto; width: auto; }
   .scn-sub .scn-seg.is-on { flex: 1 1 0; min-width: 0; }
   .scn-sub .scn-seg:not(.is-on) .scn-t { display: none; }
-  /* the animation fits the screen width (no sideways scroll); the swipe hint belongs to the full-architecture figure only */
-  #overview-still[hidden] + .scroll-hint { display: none; }
   .sheet .scn-cap { font-size: 16px; }
   .scn-foot { min-height: 6em; }
 }
