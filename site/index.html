@@ -348,6 +348,8 @@
       <section id="planners" class="wrap">
         <p class="chapter">05</p>
         <h2>Practical utility of JARD-generated scenarios</h2>
+        <p>JARD-generated scenarios expose planner limitations under physically feasible adversarial maneuvers.
+          Fine-tuning a planner on them reduces collisions on held-out real-world safety-critical scenarios while largely preserving nominal driving performance.</p>
 
         <h3 class="sub">Closed-Loop Planner Evaluation</h3>
         <p>
@@ -366,6 +368,8 @@
             <p>Restarted at <i>t</i><sub>0</sub> in scenes where JARD's <span class="react-t">R</span> evaded, the planners still collide, mostly in cut-ins and crossings.</p>
           </article>
         </div>
+        <p>JARD exposes planner failures in scenarios with a demonstrated evasive response, rather than relying primarily on physically infeasible threats.
+          The figure below breaks the collisions down by counterpart for every generation method.</p>
 
         <!-- the paper's figure (main text Fig. 4): the drawing code and numbers of Figures/fig_planner_split.pdf, saved as SVG -->
         <figure class="fig fig-chart">
