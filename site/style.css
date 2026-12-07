@@ -632,7 +632,10 @@ img { max-width: 100%; }
 .stats article:first-child .stat-n { color: var(--react) !important; }
 /* comparison tiles (changed condition → JARD): no highlighted first tile */
 .stats.cmp article:first-child .stat-n { color: var(--paper-ink) !important; }
-.stats.cmp .stat-m { margin: -2px 0 10px; font-size: 14px; }   /* the metric the two numbers are */
+/* two rows per tile: the metric name, then changed condition → JARD */
+.stats.cmp .stat-n { font-size: 26px !important; margin: 0 0 4px !important; }
+.stats.cmp .stat-n + p:not(.stat-n) { margin-top: 8px; }
+.stats.cmp .stat-n small { display: inline-block; width: 74px; font-size: 13px; letter-spacing: 0; font-family: var(--body, inherit); }
 .stats.cmp .stat-n .arr { color: var(--react); font-weight: 500; margin: 0 2px; }
 
 /* tables */
