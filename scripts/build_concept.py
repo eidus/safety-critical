@@ -12,6 +12,10 @@ timeline.  Titles and captions live in the HTML, not in the SVG.
 Animation is SMIL; the reduced-motion fallback (.still / .motion groups) is
 switched by site/style.css.
 
+The page's hero figure now shows scenarios from the data instead (scripts/build_hero_videos.py),
+and the markers are no longer in site/index.html, so this script stops at its marker check.
+It is kept for the drawings: put the markers back into a panel to use them again.
+
 Run:  python scripts/build_concept.py
 """
 import math

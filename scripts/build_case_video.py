@@ -12,6 +12,9 @@ baseline paths within 45 m of A and R: tracks sit 0.24 m (median) from lane cent
 
 Output: site/media/case_c.mp4 (+ poster .jpg) sized for the panel (440 x 372 aspect).
 
+The page's hero figure now uses site/media/hero_{a,b,c}.mp4 from scripts/build_hero_videos.py (three
+scenarios in one form: centred on R, with the TTC below); case_c.mp4 is no longer referenced by the page.
+
 Run:  python scripts/build_case_video.py
 """
 import glob

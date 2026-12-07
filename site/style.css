@@ -102,8 +102,9 @@ img { max-width: 100%; }
   letter-spacing: 0.04em;
 }
 
-.wordmark .name .adv { color: var(--adv); }
-.wordmark .name .react { color: var(--react-soft); }
+/* the letters A and R of the name and the words they stand for in the title */
+.wordmark .adv { color: var(--adv); }
+.wordmark .react { color: var(--react-soft); }
 
 /* near-miss motif: A cuts in, R yields, they never touch */
 .near-miss {
@@ -330,7 +331,7 @@ img { max-width: 100%; }
 .concept-svg .chip { font-family: var(--body); font-size: 13px; font-weight: 700; fill: #fff; letter-spacing: 0.01em; }
 .concept-svg .still { display: none; }
 
-/* panel (c): video of a generated scenario, same aspect as the (a)/(b) drawings */
+/* hero panels: videos of scenarios from the data (scripts/build_hero_videos.py), the scene above its TTC chart */
 .case-video {
   display: block;
   width: 100%;
@@ -427,7 +428,8 @@ img { max-width: 100%; }
   box-shadow: 0 0 0 4px rgba(242, 67, 125, 0.15);
 }
 
-.beats li:last-child::before {
+/* an item that states JARD's answer (class "jard") gets the blue dot */
+.beats li.jard::before {
   background: var(--react);
   box-shadow: 0 0 0 4px rgba(67, 125, 242, 0.15);
 }
@@ -449,8 +451,13 @@ img { max-width: 100%; }
   font-size: 15px;
 }
 
+/* a chart from the paper: no wider than keeps its lettering near the size of the text, centred in its card */
+.fig-chart img { max-width: 560px; margin: 0 auto; }
+
+/* the method overview (animation / full architecture): as wide as the text column (.wrap), so that its edges
+   line up with the text above it */
 .fig-wide {
-  width: min(1240px, 100%);
+  width: min(880px, 100%);
   margin: 26px auto 34px;
 }
 
@@ -461,6 +468,15 @@ img { max-width: 100%; }
 /* animation / full figure switch */
 .fig-bar { display: flex; justify-content: flex-end; margin: 0 0 10px; }
 .fig-bar[hidden] { display: none; }
+
+/* qualitative videos (scripts/build_qual_videos.py): one per interaction type, switched by the buttons above them */
+.vid-fig .fig-bar { justify-content: flex-start; }
+.vid-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.vid-fig video { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
+.vid-fig video[hidden] { display: none; }
+@media (max-width: 760px) {
+  .vid-fig video { width: 640px; max-width: none; }    /* the panels stay legible; the video scrolls sideways */
+}
 .seg {
   display: inline-flex;
   gap: 2px;
@@ -808,7 +824,7 @@ footer a { color: var(--ink); }
   .hero-fig { padding: 10px; gap: 6px; border-radius: 14px; }
   .cpanel { padding: 10px 8px 12px; }
   .trio, .modes, .stats, .stats.two { grid-template-columns: 1fr; }
-  .fig-wide { margin-left: -16px; margin-right: -16px; width: auto; border-radius: 0; }
+  .fig-wide { padding: 10px 10px 8px; border-radius: 14px; }   /* still as wide as the text column */
   .fig-scroll img { width: 900px; max-width: none; }
   .scroll-hint { display: block; }
   .steps li { grid-template-columns: 36px 1fr; padding: 14px; }
@@ -825,4 +841,268 @@ footer a { color: var(--ink); }
   .near-miss .car { animation: none; opacity: 1; }
   .near-miss .r { transform: translateX(calc(min(560px, 80vw) * 0.36)); }
   .near-miss .a { transform: translateX(calc(min(560px, 80vw) * 0.3)); }
+}
+
+/* ------------------------------------------------------------------ overview: the method as scenes
+   markup: scripts/build_scenes.py, player: scenes.js */
+.scenes[hidden], #overview-still[hidden] { display: none; }
+
+.scn-nav {
+  display: grid;
+  /* tabs as wide as their names (the figure is only as wide as the text column), spare width shared out */
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: end;
+  margin: 0 0 12px;
+}
+
+.scn-group { min-width: 0; }
+
+.sheet .scn-gt {
+  margin: 0 0 5px 2px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--paper-muted);
+}
+
+.scn-sub {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 6px;
+}
+
+.scn-seg {
+  --c: var(--react);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 100%;
+  padding: 9px 12px 13px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--paper-muted);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.scn-seg .scn-k {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.scn-seg .scn-t {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scn-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(30, 35, 41, 0.07);
+}
+
+.scn-bar b {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--c);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+}
+
+.scn-seg:hover { color: var(--paper-ink); }
+
+.scn-seg.is-on {
+  background: #e9eef6;
+  background: color-mix(in srgb, var(--c) 30%, #fff);
+  color: var(--paper-ink);
+}
+
+.scn-seg:focus-visible, .scn-play:focus-visible { outline: 2px solid var(--react); outline-offset: 2px; }
+
+.scn-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+.scn-stage {
+  position: relative;
+  aspect-ratio: 960 / 500;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  background: #fff;
+}
+
+/* one scene at a time: the next one slides in from the right, the last one leaves to the left */
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: translateX(56px);
+  transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+.scene.is-past { transform: translateX(-56px); }
+.scene.is-current { opacity: 1; transform: none; }
+
+.scene .f-d { font-family: var(--display); }
+.scene .f-b { font-family: var(--body); }
+.scene .f-m { font-family: var(--mono); letter-spacing: 0.03em; }
+
+/* an element is shown from its step on */
+.scene [data-in] {
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.scene [data-in].on { opacity: 1; transition-delay: var(--d, 0ms); }
+
+.scene .pop, .scene .ts, .scene .rise, .scene .slide, .scene .blk { transform-box: fill-box; transform-origin: center; }
+.scene .pop { transform: scale(0.5); }
+.scene .pop.on { transform: scale(1); }
+.scene .rise { transform: translateY(8px); }
+.scene .rise.on { transform: none; }
+.scene .slide { transform: translateX(26px); }
+.scene .slide.on { transform: none; }
+.scene .slide.gone { transform: translateX(-26px); }
+
+/* timestep cells: pop in, then move together three to a chunk */
+.scene .ts { transform: translateX(0) scale(0.4); }
+.scene .ts.on { transform: translateX(0) scale(1); }
+.scene .ts.on.sh {
+  transform: translateX(var(--tx)) scale(1);
+  transition: opacity 0.4s ease, transform 0.9s cubic-bezier(0.5, 0, 0.2, 1);
+  transition-delay: 0ms;
+}
+
+/* trajectories and arrows are drawn along their length */
+.scene .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: opacity 0.2s ease, stroke-dashoffset 0.7s ease, stroke 0.4s ease;
+}
+
+.scene .draw.on { stroke-dashoffset: 0; }
+.scene .draw.slow { transition-duration: 0.2s, 1.5s, 0.4s; }
+
+/* the scene on the road: violating and final trajectories, agents not generated yet */
+.scene .fade { transition: opacity 0.7s ease, stroke 0.4s ease; }
+.scene path.bad { stroke: #fe640b; }
+.scene path.fin { stroke: #40a02b; }
+.scene .ghost.on { opacity: 0.38; }
+.scene .ghost.on.solid { opacity: 1; }
+
+/* the vehicle at the end of a trajectory that leaves the road */
+.scene .offcar rect { fill: #8a93a0; stroke: #fff; stroke-width: 1.6; opacity: 0.75; transition: fill 0.35s ease, opacity 0.35s ease; }
+.scene .offcar.bad rect { fill: #fe640b; opacity: 1; }
+
+/* the rest of a trajectory grows in three steps, one per extension */
+.scene .draw3 {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: opacity 0.2s ease, stroke-dashoffset 0.6s ease, stroke 0.4s ease;
+}
+
+.scene .draw3.p1 { stroke-dashoffset: 0.667; }
+.scene .draw3.p2 { stroke-dashoffset: 0.333; }
+.scene .draw3.p3 { stroke-dashoffset: 0; }
+
+.scene .lg.on { opacity: 0.4; }
+.scene .lg.on.hot { opacity: 1; }
+
+/* chunk modes */
+.scene .cell {
+  stroke-width: 1.4;
+  transition: fill 0.35s ease, stroke 0.35s ease, stroke-width 0.25s ease, opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+/* the chunks a step is about: a stronger outline; chunks that are being denoised pulse */
+.scene .cell.hl { stroke-width: 2.8; }
+.scene .cell.pulse { animation: scn-pulse 0.9s ease-in-out infinite; }
+
+.scene .cell[data-mode="m"] { fill: rgba(73, 77, 100, 0.21); stroke: #494d64; }
+.scene .cell[data-mode="a"] { fill: #f0c6c6; stroke: #d64545; }
+.scene .cell[data-mode="f"] { fill: #c8e0c3; stroke: #40a02b; }
+.scene .cell[data-mode="v"] { fill: #f5a97f; stroke: #fe640b; }
+
+.scene .blk.pulse { animation: scn-pulse 0.9s ease-in-out infinite; }
+
+@keyframes scn-pulse {
+  50% { transform: scale(1.06); filter: brightness(1.06); }
+}
+
+.scn-foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 4.4em;
+  margin: 12px 4px 0;
+}
+
+.scn-play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--paper-ink);
+  cursor: pointer;
+}
+
+.scn-play:hover { background: var(--masked); }
+.scn-play svg { width: 14px; height: 14px; fill: currentColor; }
+.scn-play[data-state="playing"] .i-play, .scn-play[data-state="paused"] .i-pause { display: none; }
+
+.sheet .scn-cap {
+  margin: 0;
+  padding-top: 5px;
+  max-width: 62em;
+  color: var(--paper-ink);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.scenes.no-anim .scene, .scenes.no-anim .scene *,
+.scenes.reduced .scene, .scenes.reduced .scene * {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (max-width: 900px) {
+  .scn-nav { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .scn-group { grid-column: 1 / -1; }
+}
+
+@media (max-width: 760px) {
+  /* the three parts of scene 3 stay on one line: only the current one shows its name */
+  .scn-sub { display: flex; }
+  .scn-sub .scn-seg { flex: 0 0 auto; width: auto; }
+  .scn-sub .scn-seg.is-on { flex: 1 1 0; min-width: 0; }
+  .scn-sub .scn-seg:not(.is-on) .scn-t { display: none; }
+  .scn-stage { min-width: 660px; }
+  .sheet .scn-cap { font-size: 16px; }
+  .scn-foot { min-height: 6em; }
 }

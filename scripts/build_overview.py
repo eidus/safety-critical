@@ -16,6 +16,9 @@ for the page's "Full figure" view and for viewers who ask for reduced motion:
       <img src="figures/overview.svg" alt="...">
     </picture>
 
+The page now tells the method scene by scene (scripts/build_scenes.py); of this script's two
+outputs it uses only overview-still.svg, for its "Full figure" view.
+
 Run:  python scripts/build_overview.py
 """
 import re
