@@ -354,6 +354,22 @@ img { max-width: 100%; }
 
 .cpanel.target .cpanel-cap { color: var(--paper-ink); }
 
+/* the two statements under the panels, as one list across the whole card (after (c) on one column) */
+.hero-notes {
+  grid-column: 1 / -1;
+  margin: 2px 2px 0;
+  padding: 14px 0 0 20px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--display, inherit);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--paper-ink);
+}
+.hero-notes li + li { margin-top: 6px; }
+.hero-notes li::marker { color: var(--adv); }
+.hero-notes { list-style: disc; }
+
 @media (max-width: 900px) {
   .hero-fig { grid-template-columns: 1fr; max-width: 520px; --fig-w: 100%; margin-left: auto; margin-right: auto; }
 }
