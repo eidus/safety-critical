@@ -503,6 +503,42 @@ img { max-width: 100%; }
 }
 .seg-btn:focus-visible { outline: 2px solid var(--react); outline-offset: 2px; }
 
+/* results: two result groups behind a pair of buttons (radio inputs, no script), and fold-out tables / figures */
+.qtabs { margin: 14px 0 0; }
+.qtabs > input { position: absolute; opacity: 0; pointer-events: none; }
+.qtabs .seg { margin: 0 0 14px; }
+.qtabs label.seg-btn { display: inline-block; user-select: none; }
+.qpanel { display: none; }
+#qtab-int:checked ~ .qpanel-int, #qtab-scene:checked ~ .qpanel-scene { display: block; }
+#qtab-int:checked ~ .seg label[for="qtab-int"], #qtab-scene:checked ~ .seg label[for="qtab-scene"] {
+  background: var(--card);
+  color: var(--paper-ink);
+  box-shadow: 0 1px 3px rgba(30, 35, 41, 0.16);
+}
+#qtab-int:focus-visible ~ .seg label[for="qtab-int"], #qtab-scene:focus-visible ~ .seg label[for="qtab-scene"] {
+  outline: 2px solid var(--react); outline-offset: 2px;
+}
+details.more { margin: 18px 0 0; }
+details.more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--masked);
+  color: var(--paper-ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: "+"; font-weight: 700; width: 10px; text-align: center; }
+details.more[open] > summary::before { content: "\2212"; }
+details.more > summary:focus-visible { outline: 2px solid var(--react); outline-offset: 2px; }
+details.more[open] > summary { margin-bottom: 14px; }
+
 .scroll-hint {
   display: none;
   margin: 8px 0 0;

@@ -4,13 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="JARD jointly generates adversarial maneuvers and the evasive responses they require, producing safety-critical driving scenarios in which a collision is threatened but still avoidable.">
-  <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#0c0e13">
   <title>JARD: Joint Adversarial–Reactive Diffusion for Safety-Critical Scenario Generation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=20261207j">
+  <link rel="stylesheet" href="style.css?v=20261207g">
 </head>
 <body>
   <header class="stage" id="top">
@@ -111,10 +110,10 @@
         <p class="chapter">02</p>
         <h2>How JARD generates a safety-critical interaction</h2>
         <p>
-          JARD generates the adversarial maneuver and the evasive response jointly, within a designated interaction interval.
-          It splits trajectories into <em>temporal chunks</em> and denoises the chunks of <span class="adv-t">A</span> and <span class="react-t">R</span> around the onset together.
-          <em>Role-aware sampling guidance</em> induces a threat to <span class="react-t">R</span>'s nominal continuation and a corresponding collision-avoidance response, and joint denoising lets both trajectories evolve together.
-          The remaining scene is then generated and selectively refined to stay consistent with the surrounding traffic.
+          JARD uses Nexus as its diffusion backbone and combines three ideas:
+          <em>temporal chunks</em> decide when the interaction happens,
+          <em>role-aware sampling guidance</em> decides what each agent does, and
+          <em>interaction-centered generation</em> decides the order in which the scene is built.
         </p>
         </div>
 
@@ -167,6 +166,7 @@
         <p>
           All models are trained on <b>nuPlan</b> and evaluated on held-out 21-step scenes sampled every 0.5 s:
           128 scenes for each interaction type, <b>384 in total</b>, with the same scenes, agent pairs and onsets for every method.
+          Results are the mean and standard deviation over three seeds.
         </p>
         <div class="modes">
           <article>
@@ -183,25 +183,20 @@
           </article>
         </div>
         <p>
-          The evaluation asks whether the adversarial maneuver poses a threat to <span class="react-t">R</span>'s nominal driving, whether a corresponding evasive response is generated, and whether the threat remains avoidable.
-          A <em>nominal continuation</em>, in which every agent keeps its lane and speed for 3 s, identifies conflicts.
-          Three careful and competent driver models (FSM, CC-JP and RSS) driving in <span class="react-t">R</span>'s place distinguish a failure to generate a feasible evasive response from an excessively aggressive threat.
-          Scene quality is assessed through collision rates, off-road rates and motion realism.
+          Each threat is judged against a <em>nominal continuation</em>, in which every agent keeps its lane and speed for 3 s.
+          Avoidability is checked by replacing <span class="react-t">R</span> with three careful and competent driver models
+          (FSM, the Japanese CC-JP model and RSS).
         </p>
         <div class="metric-wrap">
           <table class="metrics">
             <thead>
-              <tr><th scope="col">Metric</th><th scope="col">What it records (interaction metrics: % of all scenarios)</th></tr>
+              <tr><th scope="col">Metric</th><th scope="col">What it records</th></tr>
             </thead>
             <tbody>
-              <tr class="group"><th colspan="2" scope="rowgroup"><b>Threat formation</b> Does the adversarial maneuver endanger <span class="react-t">R</span>'s nominal driving?</th></tr>
               <tr><th scope="row">Conflict ↑</th><td><span class="react-t">R</span>'s nominal continuation would collide with the generated <span class="adv-t">A</span> within 3 s, or the generated <span class="adv-t">A</span> and <span class="react-t">R</span> collide. Valid only if <span class="adv-t">A</span> stays on-road, avoids other agents and respects physical limits.</td></tr>
-              <tr class="group"><th colspan="2" scope="rowgroup"><b>Evasive response</b> Is an evasive response to the threat generated?</th></tr>
               <tr><th scope="row">Evaded ↑</th><td>A conflict in which the generated <span class="react-t">R</span> avoids every agent while staying on-road, in its lane direction and within physical limits.</td></tr>
-              <tr class="group"><th colspan="2" scope="rowgroup"><b>Threat avoidability</b> When <span class="react-t">R</span> collides with <span class="adv-t">A</span>, did the generated response fail, or was the threat excessive?</th></tr>
-              <tr><th scope="row">Preventable ↓</th><td>The generated <span class="react-t">R</span> collides with <span class="adv-t">A</span>, but at least one driver model avoids the collision: the generated response missed a feasible evasion.</td></tr>
-              <tr><th scope="row">Unpreventable ↓</th><td>The generated <span class="react-t">R</span> collides with <span class="adv-t">A</span>, and none of the three driver models avoids it: the threat is too severe for these models, though other evasive maneuvers may exist.</td></tr>
-              <tr class="group"><th colspan="2" scope="rowgroup"><b>Scene quality</b> Does the scene remain realistic while the interaction is generated?</th></tr>
+              <tr><th scope="row">Preventable ↓</th><td>The generated <span class="react-t">R</span> collides with <span class="adv-t">A</span>, but at least one driver model avoids the collision.</td></tr>
+              <tr><th scope="row">Unpreventable ↓</th><td>The generated <span class="react-t">R</span> collides with <span class="adv-t">A</span>, and none of the three driver models avoids it.</td></tr>
               <tr><th scope="row">Collision / Off-road ↓</th><td>Vehicles that collide or leave the drivable area, as a percentage of all vehicles.</td></tr>
               <tr><th scope="row"><i>W</i><sub>1</sub> |<i>a</i><sub>lon</sub>|, <i>W</i><sub>1</sub> Jerk ↓</th><td>Wasserstein-1 distance between generated and real longitudinal acceleration and jerk.</td></tr>
             </tbody>
@@ -221,7 +216,7 @@
           <article>
             <p class="stat-k">Successful evasion</p>
             <p class="stat-n">≈77%</p>
-            <p>of valid conflicts end with <span class="react-t">R</span> evading (49.6% <i>Evaded</i> out of 63.9% <i>Conflict</i>).</p>
+            <p>of valid conflicts end with <span class="react-t">R</span> evading (49.6% Evaded out of 63.9% Conflict).</p>
           </article>
           <article>
             <p class="stat-k">Scene collision rate</p>
@@ -239,7 +234,7 @@
 
         <div class="metric-wrap scroll-x">
           <table class="results wide">
-            <caption>Interaction metrics are % of scenarios; <i>Collision</i> and <i>Off-road</i> are % of vehicles. Parentheses after <i>Conflict</i> report <i>Invalid</i>. Bold marks the best generator in each column.<span class="sd-note"> Standard deviations are shown on wider screens.</span></caption>
+            <caption>Interaction metrics are % of scenarios; Collision and Off-road are % of vehicles. Parentheses after Conflict report Invalid. Bold marks the best generator in each column.<span class="sd-note"> Standard deviations are shown on wider screens.</span></caption>
             <thead>
               <tr>
                 <th scope="col" rowspan="2">Method</th>
@@ -290,31 +285,31 @@
         </figure>
 
         <h3 class="sub">Effects of JARD’s Generation Components</h3>
-        <p>Each generation component of JARD contributes to forming the threat or the evasive response to it. The values below are <i>Conflict</i> and <i>Evaded</i> (changed condition → JARD).</p>
+        <p>Each generation component of JARD contributes to forming the threat or the evasive response to it. The values below are a changed condition → JARD.</p>
         <div class="stats two cmp">
           <article>
             <p class="stat-k">Agents and onset</p>
-            <p class="stat-n"><small>Conflict</small> 6.5% <span class="arr">→</span> 63.9%</p>
-            <p class="stat-n"><small>Evaded</small> 3.3% <span class="arr">→</span> 49.6%</p>
-            <p>Random <span class="adv-t">A</span>–<span class="react-t">R</span> pair and onset → JARD. With the selected pair and a random onset, <i>Conflict</i> is 45.6%.</p>
+            <p class="stat-m">Conflict</p>
+            <p class="stat-n">6.5% <span class="arr">→</span> 63.9%</p>
+            <p>Random <span class="adv-t">A</span>–<span class="react-t">R</span> pair and onset → JARD. With the same pair and a random onset, Conflict is 45.6%.</p>
           </article>
           <article>
             <p class="stat-k">Role-aware guidance</p>
-            <p class="stat-n"><small>Conflict</small> 60.9% <span class="arr">→</span> 63.9%</p>
-            <p class="stat-n"><small>Evaded</small> 27.4% <span class="arr">→</span> 49.6%</p>
-            <p>Without <i>J</i><sub>react</sub> → JARD. Without <i>J</i><sub>adv</sub>, <i>Conflict</i> falls from 63.9% to 13.2%.</p>
+            <p class="stat-m">Evaded</p>
+            <p class="stat-n">27.4% <span class="arr">→</span> 49.6%</p>
+            <p>Without <i>J</i><sub>react</sub> → JARD. Without <i>J</i><sub>adv</sub>, Conflict falls from 63.9% to 13.2%.</p>
           </article>
           <article>
             <p class="stat-k">Generation strategy</p>
-            <p class="stat-n"><small>Conflict</small> 60.2% <span class="arr">→</span> 63.9%</p>
-            <p class="stat-n"><small>Evaded</small> 31.2% <span class="arr">→</span> 49.6%</p>
-            <p>Sequential (<span class="adv-t">A</span> → <span class="react-t">R</span>) → JARD's joint generation. One-shot generation reaches 39.8% <i>Evaded</i>.</p>
+            <p class="stat-m">Evaded</p>
+            <p class="stat-n">31.2% <span class="arr">→</span> 49.6%</p>
+            <p>Sequential (<span class="adv-t">A</span> → <span class="react-t">R</span>) → JARD's joint generation. One-shot generation reaches 39.8%.</p>
           </article>
           <article>
             <p class="stat-k">Temporal chunk length</p>
-            <p class="stat-n"><small>Conflict</small> 32.9% <span class="arr">→</span> 63.9%</p>
-            <p class="stat-n"><small>Evaded</small> 3.2% <span class="arr">→</span> 49.6%</p>
-            <p><i>L</i> = 21 → JARD (<i>L</i> = 3). With <i>L</i> = 1, <i>Collision</i> rises from 3.43% to 8.47%.</p>
+            <p class="stat-m">Evaded</p>
+            <p class="stat-n">3.2% <span class="arr">→</span> 49.6%</p>
+            <p><i>L</i> = 21 → JARD (<i>L</i> = 3). With <i>L</i> = 1, Collision rises from 3.43% to 8.47%.</p>
           </article>
         </div>
         <p>Selecting the appropriate agents and interaction timing lets a meaningful threat form, and role-aware guidance produces both the threat and the evasive response to it.
@@ -334,7 +329,7 @@
               <tr class="group"><th colspan="5" scope="rowgroup">Agents <span class="adv-t">A</span>, <span class="react-t">R</span> and onset <i>t</i><sub>0</sub></th></tr>
               <tr><th scope="row">Random <span class="adv-t">A</span>–<span class="react-t">R</span>, random onset</th><td>6.5<span class="sd">±0.9</span> <small>(2.9)</small></td><td>3.3<span class="sd">±0.6</span></td><td>3.12<span class="sd">±0.28</span></td><td>5.79<span class="sd">±0.18</span></td></tr>
               <tr><th scope="row">Random <span class="adv-t">A</span>–<span class="react-t">R</span>, nearby onset</th><td>7.6<span class="sd">±0.8</span> <small>(2.7)</small></td><td>4.3<span class="sd">±0.3</span></td><td>2.90<span class="sd">±0.25</span></td><td>5.79<span class="sd">±0.09</span></td></tr>
-              <tr><th scope="row">Selected <span class="adv-t">A</span>–<span class="react-t">R</span>, random onset</th><td>45.6<span class="sd">±3.3</span> <small>(10.6)</small></td><td>31.7<span class="sd">±2.7</span></td><td>3.77<span class="sd">±0.10</span></td><td>5.50<span class="sd">±0.40</span></td></tr>
+              <tr><th scope="row">Same <span class="adv-t">A</span>–<span class="react-t">R</span>, random onset</th><td>45.6<span class="sd">±3.3</span> <small>(10.6)</small></td><td>31.7<span class="sd">±2.7</span></td><td>3.77<span class="sd">±0.10</span></td><td>5.50<span class="sd">±0.40</span></td></tr>
               <tr class="group"><th colspan="5" scope="rowgroup">Role-aware guidance</th></tr>
               <tr><th scope="row">w/o <i>J</i><sub>adv</sub></th><td>13.2<span class="sd">±1.2</span> <small>(2.3)</small></td><td>10.0<span class="sd">±1.3</span></td><td>3.02<span class="sd">±0.22</span></td><td>5.64<span class="sd">±0.25</span></td></tr>
               <tr><th scope="row">w/o <i>J</i><sub>react</sub></th><td>60.9<span class="sd">±0.9</span> <small>(29.9)</small></td><td>27.4<span class="sd">±1.4</span></td><td>4.72<span class="sd">±0.21</span></td><td>5.52<span class="sd">±0.17</span></td></tr>
@@ -344,7 +339,7 @@
               <tr class="group"><th colspan="5" scope="rowgroup">Temporal chunk length <i>L</i></th></tr>
               <tr><th scope="row"><i>L</i> = 1</th><td>60.6<span class="sd">±2.3</span> <small>(16.0)</small></td><td>38.8<span class="sd">±1.7</span></td><td>8.47<span class="sd">±0.15</span></td><td>11.01<span class="sd">±0.50</span></td></tr>
               <tr><th scope="row"><i>L</i> = 21</th><td>32.9<span class="sd">±1.4</span> <small>(29.3)</small></td><td>3.2<span class="sd">±0.9</span></td><td>4.25<span class="sd">±0.19</span></td><td>8.07<span class="sd">±0.63</span></td></tr>
-              <tr class="ours"><th scope="row">JARD <small>(selected <span class="adv-t">A</span>–<span class="react-t">R</span>, <i>t</i><sub>0</sub>, <i>L</i> = 3, joint)</small></th><td>63.9<span class="sd">±2.8</span> <small>(9.3)</small></td><td>49.6<span class="sd">±1.5</span></td><td>3.43<span class="sd">±0.20</span></td><td>5.56<span class="sd">±0.22</span></td></tr>
+              <tr class="ours"><th scope="row">JARD <small>(<i>t</i><sub>0</sub>, <i>L</i> = 3, joint)</small></th><td>63.9<span class="sd">±2.8</span> <small>(9.3)</small></td><td>49.6<span class="sd">±1.5</span></td><td>3.43<span class="sd">±0.20</span></td><td>5.56<span class="sd">±0.22</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -376,9 +371,9 @@
         <p>JARD exposes planner failures in scenarios with a demonstrated evasive response, rather than relying primarily on physically infeasible threats.
           The figure below breaks the collisions down by counterpart for every generation method.</p>
 
-        <!-- the paper's figure (main text Fig. 4): the drawing code and numbers of Figures/fig_planner_split.pdf, saved as a PNG on a white ground (a phone browser's forced dark mode greyed out the SVG; planner-collisions.svg is the vector copy) -->
+        <!-- the paper's figure (main text Fig. 4): the drawing code and numbers of Figures/fig_planner_split.pdf, saved as SVG -->
         <figure class="fig fig-chart">
-          <img src="figures/planner-collisions.png?v=20261207c" width="680" height="500" loading="lazy"
+          <img src="figures/planner-collisions.svg?v=20261207a" width="680" height="500" loading="lazy"
                alt="Stacked bars of the collision rate (%) for IDM and DP under each generation method, split by the first collision counterpart. Nexus-CAT: IDM 15.8 in total (physically feasible A 3.6, physically infeasible A 1.8, other agents 10.4), DP 17.8 (3.8, 3.6, 10.3). CTG++: IDM 37.6 (11.6, 3.8, 22.1), DP 36.8 (9.8, 2.3, 24.7). CCFM: IDM 46.2 (6.2, 10.9, 29.1), DP 50.4 (8.4, 17.3, 24.7). JARD: IDM 26.9 (20.3, 1.8, 4.8), DP 27.7 (19.0, 1.2, 7.5).">
           <figcaption>Closed-loop at-fault collision rates (% of generated scenarios) for IDM and DP across generation methods.
             Collisions are categorized by the first collision counterpart: physically feasible <span class="adv-t">A</span> (dark blue),
@@ -387,7 +382,7 @@
 
         <h3 class="sub">Improving Planner Safety through Scenario Augmentation</h3>
         <p>
-          Diffusion Planner is fine-tuned on 20,000 real-world scenarios plus additional real-world or JARD-generated scenarios, and evaluated on held-out real-world scenarios.
+          Diffusion Planner is fine-tuned on 20,000 real-world scenarios adding additional real-world or JARD-generated scenarios, and evaluated on held-out real-world scenarios.
           <i>Collision</i> here includes all collisions, regardless of fault.
         </p>
         <div class="speed">
