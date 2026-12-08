@@ -163,13 +163,7 @@
         <h2>Experiment setup</h2>
         <p>
           All models are trained on <b>nuPlan</b> and evaluated on <b>384</b> held-out scenes (128 per interaction type), with the same scenes, agent pairs and onsets for every method.
-          JARD is compared with Nexus-CAT, CTG++ and CCFM.
         </p>
-        <p>
-          The evaluation asks whether a threat forms, whether an evasive response is generated, whether the threat remains avoidable, and whether the scene stays realistic.
-        </p>
-        <details class="more">
-          <summary>Baselines</summary>
         <div class="modes">
           <article>
             <h3>Nexus-CAT</h3>
@@ -184,10 +178,10 @@
             <p>Flow matching with hard collision constraints and a lane-graph planner for <span class="react-t">R</span>.</p>
           </article>
         </div>
-        </details>
-        <details class="more">
-          <summary>Metric definitions</summary>
-          <p>Driver models: FSM, CC-JP and RSS, driving in <span class="react-t">R</span>'s place.</p>
+        <p>
+          The evaluation asks whether a threat forms, whether an evasive response is generated, whether the threat remains avoidable, and whether the scene stays realistic.
+          Avoidability is tested with three driver models (FSM, CC-JP and RSS) driving in <span class="react-t">R</span>'s place.
+        </p>
         <div class="metric-wrap">
           <table class="metrics">
             <thead>
@@ -207,7 +201,6 @@
             </tbody>
           </table>
         </div>
-        </details>
       </section>
 
       <section id="results" class="wrap">
@@ -217,49 +210,25 @@
 
         <h3 class="sub">Safety-Critical Interaction Generation</h3>
         <p>The values below are JARD's.</p>
-        <div class="qtabs">
-          <input type="radio" name="qtab" id="qtab-int" checked>
-          <input type="radio" name="qtab" id="qtab-scene">
-          <div class="seg" role="group" aria-label="Result group">
-            <label class="seg-btn" for="qtab-int">Interaction quality</label>
-            <label class="seg-btn" for="qtab-scene">Scene quality</label>
-          </div>
-          <div class="qpanel qpanel-int">
-            <div class="stats">
-              <article>
-                <p class="stat-k">Successful evasion</p>
-                <p class="stat-n">≈77%</p>
-                <p>of conflicts end with <span class="react-t">R</span> evading (49.6% <i>Evaded</i> out of 63.9% <i>Conflict</i>).</p>
-              </article>
-              <article>
-                <p class="stat-k">Missed evasion</p>
-                <p class="stat-n">2.0%</p>
-                <p><i>Preventable</i>: a driver model avoids a collision that the generated <span class="react-t">R</span> does not.</p>
-              </article>
-              <article>
-                <p class="stat-k">Too severe threat</p>
-                <p class="stat-n">7.3%</p>
-                <p><i>Unpreventable</i>: no driver model avoids the collision.</p>
-              </article>
-            </div>
-            <p>JARD's threats are evaded at a high rate, and the generated response rarely misses a feasible evasion.</p>
-          </div>
-          <div class="qpanel qpanel-scene">
-            <div class="stats two">
-              <article>
-                <p class="stat-k">Scene collision rate</p>
-                <p class="stat-n">3.43%</p>
-                <p>of vehicles collide, the lowest among generators (others: 14.13–&#8288;16.70%).</p>
-              </article>
-              <article>
-                <p class="stat-k">Realistic motion</p>
-                <p class="stat-n">0.05 <small>/</small> 0.14</p>
-                <p>Wasserstein-1 distance to real-world longitudinal acceleration and jerk, the&nbsp;smallest among generators.</p>
-              </article>
-            </div>
-            <p>The interaction is generated without lowering scene quality.</p>
-          </div>
+        <div class="stats">
+          <article>
+            <p class="stat-k">Successful evasion</p>
+            <p class="stat-n">≈77%</p>
+            <p>of valid conflicts end with <span class="react-t">R</span> evading (49.6% <i>Evaded</i> out of 63.9% <i>Conflict</i>).</p>
+          </article>
+          <article>
+            <p class="stat-k">Scene collision rate</p>
+            <p class="stat-n">3.43%</p>
+            <p>of vehicles collide, the lowest among generators (others: 14.13–&#8288;16.70%).</p>
+          </article>
+          <article>
+            <p class="stat-k">Realistic motion</p>
+            <p class="stat-n">0.05 <small>/</small> 0.14</p>
+            <p>Wasserstein-1 distance to real-world longitudinal acceleration and jerk, the&nbsp;smallest among generators.</p>
+          </article>
         </div>
+        <p>Compared with the baselines, JARD's conflicts are evaded at a high rate (49.6% <i>Evaded</i> vs. 63.9% <i>Conflict</i>).
+          When an evasion is feasible, the generated response of <span class="react-t">R</span> rarely misses it (<i>Preventable</i> 2.0%), and the threats are rarely too severe for any driver model to avoid (<i>Unpreventable</i> 7.3%).</p>
 
         <!-- videos: scripts/build_qual_videos.py (cut-in and crossing: the scenes of the paper's qualitative figure; sudden brake: another placement, the one in which JARD's scene is the most urgent -- a lead vehicle braking 10 m ahead in R's own lane, R stops 1.7 m behind it) -->
         <figure class="fig vid-fig" data-vtabs>
@@ -319,9 +288,7 @@
         <h3 class="sub">Effects of JARD’s Generation Components</h3>
         <p>Selecting the appropriate agents and interaction timing lets a meaningful threat form, and role-aware guidance produces both the threat and the evasive response to it.
           Joint generation lets <span class="react-t">R</span> respond to <span class="adv-t">A</span>, and intermediate-length chunks keep the interaction localized without lowering scene quality.</p>
-        <details class="more">
-          <summary>Results per component</summary>
-          <p><i>Conflict</i> and <i>Evaded</i>: changed condition → JARD.</p>
+        <p><i>Conflict</i> and <i>Evaded</i>: changed condition → JARD.</p>
         <div class="stats two cmp">
           <article>
             <p class="stat-k">Agents and onset</p>
@@ -348,6 +315,8 @@
             <p><i>L</i> = 21 → JARD (<i>L</i> = 3).</p>
           </article>
         </div>
+        <details class="more">
+          <summary>Full component table</summary>
         <div class="metric-wrap scroll-x">
           <table class="results ablation">
             <thead>
